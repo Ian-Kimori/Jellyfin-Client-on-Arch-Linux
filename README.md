@@ -63,16 +63,26 @@ pactl info | grep "Server Name"
 ```
 It should show PipeWire or PulseAudio.
 
-**10. Find the launch command**
+**10. Confirm the launch command**
 ```bash
 pacman -Ql jellyfin-desktop | grep /usr/bin/
 ```
+Your output showed the binary is `/usr/bin/jellyfin-desktop`, so the command is `jellyfin-desktop`.
 
 **11. Launch it**
 ```bash
 jellyfin-desktop
 ```
-Use the binary name from step 10 if it differs, or open it from your application menu.
+To run it without tying up the terminal:
+```bash
+jellyfin-desktop &
+```
+You can also open it from your application menu.
+
+If you get a black screen or a crash, force the X11 backend:
+```bash
+QT_QPA_PLATFORM=xcb jellyfin-desktop
+```
 
 **12. Connect to your server**
 
